@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Mungil, toko online perlengkapan bayi: pakaian, popok, botol susu, perlengkapan mandi, dan mainan edukatif.">
+  <title>Mungil | Toko Perlengkapan Bayi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a href="#konten" class="lewati">Lewati ke konten</a>
+
+  <header class="header">
+    <div class="wadah nav">
+      <a href="index.html" class="logo" aria-label="Mungil, ke beranda">Mun<em>gil</em></a>
+      <button class="tombol-menu" id="tombolMenu" aria-label="Buka menu" aria-expanded="false" aria-controls="menuNav"><span></span><span></span></button>
+      <nav class="menu-nav" id="menuNav" aria-label="Navigasi utama">
+        <a href="index.html" class="nav-link">Beranda</a>
+        <a href="katalog.html" class="nav-link">Katalog</a>
+        <a href="keranjang.html" class="nav-link">Keranjang <span class="badge-keranjang tersembunyi" id="badgeKeranjang">0</span></a>
+        <a href="checkout.html" class="nav-link">Checkout</a>
+        <a href="pesanan.html" class="nav-link">Pesanan Saya</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="konten">
+    <section class="hero">
+      <div class="wadah">
+        <div class="hero-meta">
+          <span>(01) Toko perlengkapan bayi</span>
+          <span>Serang, Banten</span>
+          <span>Gratis ongkir mulai Rp250.000</span>
+        </div>
+        <h1 class="hero-judul">Semua yang <em>si kecil</em> butuhkan, dalam satu <em>keranjang.</em></h1>
+        <div class="hero-bawah">
+          <div class="hero-teks">
+            <p>Mungil menyediakan pakaian, popok, perlengkapan makan, perawatan mandi, dan mainan edukatif yang aman untuk bayi. Pilih produk, masukkan ke keranjang, dan pesan dalam beberapa langkah.</p>
+            <div class="hero-aksi">
+              <a href="katalog.html" class="tombol tombol--utama">Mulai Belanja</a>
+              <a href="#kategori" class="tombol tombol--garis">Lihat Kategori</a>
+            </div>
+          </div>
+          <aside class="kartu-voucher" aria-labelledby="judulVoucher">
+            <span class="kv-label" id="judulVoucher">Voucher minggu ini</span>
+            <strong class="kv-kode" id="kodeVoucher">MUNGIL10</strong>
+            <p class="kv-teks">Potongan 10% untuk semua produk. Masukkan kodenya di halaman keranjang.</p>
+            <button type="button" class="tombol tombol--kecil" id="salinVoucher">Salin kode</button>
+            <p class="kv-garis">Belanja minimal Rp300.000? Pakai <strong>BUNDA20</strong> untuk potongan 20%.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-isi">
+        <span>Pakaian</span><span>lembut di kulit</span><span>Popok</span><span>kering seharian</span><span>Makan &amp; Minum</span><span>bebas BPA</span><span>Mandi</span><span>tanpa pewarna</span><span>Mainan</span><span>edukatif</span>
+        <span>Pakaian</span><span>lembut di kulit</span><span>Popok</span><span>kering seharian</span><span>Makan &amp; Minum</span><span>bebas BPA</span><span>Mandi</span><span>tanpa pewarna</span><span>Mainan</span><span>edukatif</span>
+      </div>
+    </div>
+
+    <section class="statistik" aria-label="Ringkasan toko">
+      <div class="wadah">
+        <div class="statistik-grid">
+          <div class="stat"><strong id="statProduk">0</strong><span>Produk</span></div>
+          <div class="stat"><strong id="statKategori">0</strong><span>Kategori</span></div>
+          <div class="stat"><strong id="statKeranjang">0</strong><span>Barang di keranjang</span></div>
+          <div class="stat"><strong id="statPesanan">0</strong><span>Pesanan dibuat</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="kategori">
+      <div class="wadah">
+        <div class="judul-section judul-section--dua">
+          <div>
+            <span class="nomor-section">(02) Kategori</span>
+            <h2>Belanja sesuai <em>kebutuhan.</em></h2>
+          </div>
+          <p>Lima kategori kebutuhan bayi sehari-hari. Pilih salah satu untuk langsung melihat produknya di katalog.</p>
+        </div>
+        <div class="kategori-grid" id="gridKategori"></div>
+      </div>
+    </section>
+
+    <section class="section section--rapat" id="terlaris">
+      <div class="wadah">
+        <div class="judul-section judul-section--dua">
+          <div>
+            <span class="nomor-section">(03) Terlaris</span>
+            <h2>Paling sering <em>dipesan.</em></h2>
+          </div>
+          <p>Produk favorit para orang tua minggu ini. Klik Tambah untuk memasukkannya ke keranjang.</p>
+        </div>
+        <div class="grid-produk" id="gridTerlaris"></div>
+      </div>
+    </section>
+
+    <section class="section section--rapat" aria-labelledby="judulFaq">
+      <div class="wadah">
+        <div class="judul-section">
+          <span class="nomor-section">(04) Tanya jawab</span>
+          <h2 id="judulFaq">Sebelum <em>belanja.</em></h2>
+        </div>
+        <div class="faq" id="faq">
+          <div class="faq-item">
+            <button type="button" class="faq-tanya">Apakah semua produk aman untuk bayi baru lahir?</button>
+            <div class="faq-jawab">Setiap produk mencantumkan rentang usia yang disarankan. Bahan pakaian memakai katun lembut, dan perlengkapan makan sudah bebas BPA.</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-tanya">Bagaimana cara memakai voucher?</button>
+            <div class="faq-jawab">Masukkan kode voucher di halaman Keranjang lalu klik Pakai. Kode MUNGIL10 berlaku untuk semua belanja, sedangkan BUNDA20 berlaku untuk belanja minimal Rp300.000.</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-tanya">Kapan ongkos kirim gratis?</button>
+            <div class="faq-jawab">Ongkir Reguler gratis jika total belanja setelah diskon mencapai Rp250.000. Pilihan Ambil di toko selalu tanpa biaya.</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-tanya">Apakah pesanan bisa dibatalkan?</button>
+            <div class="faq-jawab">Bisa, selama statusnya masih Diproses. Buka halaman Pesanan Saya, pilih pesanan, lalu klik Batalkan. Stok produk akan kembali seperti semula.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--rapat">
+      <div class="wadah">
+        <a href="katalog.html" class="cta">
+          <span class="cta-kecil">Lihat semua produk di katalog</span>
+          <span class="cta-besar">Mulai <em>belanja</em></span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wadah">
+      <div class="footer-grid">
+        <p class="footer-ajak">Perlengkapan bayi pilihan, dikirim <em>dengan hati-hati</em> sampai ke rumah.</p>
+        <div>
+          <h3>Belanja</h3>
+          <ul>
+            <li><a href="katalog.html">Katalog produk</a></li>
+            <li><a href="keranjang.html">Keranjang</a></li>
+            <li><a href="pesanan.html">Pesanan saya</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Toko</h3>
+          <address>
+            Jl. Raya Serang Jakarta No. 12<br>
+            Serang, Banten<br>
+            halo@mungil.id
+          </address>
+        </div>
+      </div>
+      <p class="footer-wordmark" aria-hidden="true">Mun<em>gil</em></p>
+      <p class="footer-bawah"><span>&copy; <span id="tahun">2026</span> Mungil Baby Store</span><span>UAS Pemrograman Web 1, Rhafa Darma Nakaula</span></p>
+    </div>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/beranda.js"></script>
+</body>
+</html>

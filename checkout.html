@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Formulir pemesanan Mungil: data penerima, alamat pengiriman, metode pengiriman, dan pembayaran.">
+  <title>Checkout | Mungil</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a href="#konten" class="lewati">Lewati ke konten</a>
+
+  <header class="header">
+    <div class="wadah nav">
+      <a href="index.html" class="logo" aria-label="Mungil, ke beranda">Mun<em>gil</em></a>
+      <button class="tombol-menu" id="tombolMenu" aria-label="Buka menu" aria-expanded="false" aria-controls="menuNav"><span></span><span></span></button>
+      <nav class="menu-nav" id="menuNav" aria-label="Navigasi utama">
+        <a href="index.html" class="nav-link">Beranda</a>
+        <a href="katalog.html" class="nav-link">Katalog</a>
+        <a href="keranjang.html" class="nav-link">Keranjang <span class="badge-keranjang tersembunyi" id="badgeKeranjang">0</span></a>
+        <a href="checkout.html" class="nav-link">Checkout</a>
+        <a href="pesanan.html" class="nav-link">Pesanan Saya</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="konten">
+    <section class="wadah">
+      <div class="judul-halaman">
+        <span class="label-kecil">Checkout</span>
+        <h1>Satu langkah lagi <em>selesai.</em></h1>
+        <p>Isi data penerima dan alamat, pilih pengiriman serta metode pembayaran, lalu buat pesanan.</p>
+      </div>
+
+      <div class="kosong tersembunyi" id="checkoutKosong">
+        <h2>Belum ada barang untuk dipesan</h2>
+        <p>Keranjangmu masih kosong, jadi belum ada yang bisa di-checkout.</p>
+        <a href="katalog.html" class="tombol tombol--utama">Buka Katalog</a>
+      </div>
+
+      <form class="layout-dua" id="formCheckout" novalidate>
+        <div>
+          <div class="kotak">
+            <h2>Data penerima</h2>
+            <div class="grup">
+              <label for="nama">Nama lengkap <span class="wajib">*</span></label>
+              <input type="text" id="nama" name="nama" class="input" autocomplete="name">
+              <small class="pesan-salah" id="salah-nama"></small>
+            </div>
+            <div class="grup-2">
+              <div class="grup">
+                <label for="hp">Nomor HP <span class="wajib">*</span></label>
+                <input type="tel" id="hp" name="hp" class="input" placeholder="08xxxxxxxxxx" autocomplete="tel">
+                <small class="pesan-salah" id="salah-hp"></small>
+              </div>
+              <div class="grup">
+                <label for="email">Email <span class="wajib">*</span></label>
+                <input type="email" id="email" name="email" class="input" placeholder="nama@email.com" autocomplete="email">
+                <small class="pesan-salah" id="salah-email"></small>
+              </div>
+            </div>
+            <div class="grup">
+              <label for="alamat">Alamat lengkap <span class="wajib">*</span></label>
+              <textarea id="alamat" name="alamat" class="input" placeholder="Nama jalan, nomor rumah, RT/RW, kelurahan" autocomplete="street-address"></textarea>
+              <small class="pesan-salah" id="salah-alamat"></small>
+            </div>
+            <div class="grup-2">
+              <div class="grup">
+                <label for="kota">Kota <span class="wajib">*</span></label>
+                <input type="text" id="kota" name="kota" class="input" autocomplete="address-level2">
+                <small class="pesan-salah" id="salah-kota"></small>
+              </div>
+              <div class="grup">
+                <label for="kodepos">Kode pos <span class="wajib">*</span></label>
+                <input type="text" id="kodepos" name="kodepos" class="input" inputmode="numeric" maxlength="5" autocomplete="postal-code">
+                <small class="pesan-salah" id="salah-kodepos"></small>
+              </div>
+            </div>
+          </div>
+
+          <div class="kotak">
+            <h2>Pengiriman</h2>
+            <div class="pilihan" id="pilihanKirim"></div>
+            <small class="pesan-salah" id="salah-kirim"></small>
+          </div>
+
+          <div class="kotak">
+            <h2>Pembayaran</h2>
+            <div class="radio-baris" id="pilihanBayar">
+              <label class="opsi"><input type="radio" name="bayar" value="Transfer Bank"><span class="opsi-teks"><strong>Transfer Bank</strong><small>BCA, BRI, Mandiri</small></span></label>
+              <label class="opsi"><input type="radio" name="bayar" value="E-Wallet"><span class="opsi-teks"><strong>E-Wallet</strong><small>GoPay, OVO, DANA</small></span></label>
+              <label class="opsi"><input type="radio" name="bayar" value="Bayar di Tempat"><span class="opsi-teks"><strong>Bayar di Tempat</strong><small>Bayar saat barang sampai</small></span></label>
+            </div>
+            <small class="pesan-salah" id="salah-bayar"></small>
+            <div class="grup grup--jarak">
+              <label for="catatan">Catatan untuk penjual</label>
+              <textarea id="catatan" name="catatan" class="input" maxlength="200" placeholder="Opsional, misalnya warna cadangan"></textarea>
+              <small class="bantuan"><span id="hitungCatatan">0</span>/200 karakter</small>
+            </div>
+            <div class="grup grup--akhir">
+              <label class="centang"><input type="checkbox" id="setuju"> <span>Data yang saya isi sudah benar dan saya setuju dengan ketentuan pengiriman.</span></label>
+              <small class="pesan-salah" id="salah-setuju"></small>
+            </div>
+          </div>
+        </div>
+
+        <aside class="kotak ringkasan" aria-labelledby="judulRingkasan">
+          <h2 id="judulRingkasan">Pesananmu</h2>
+          <ul class="ringkas-item" id="ringkasItem"></ul>
+          <dl>
+            <dt>Subtotal</dt><dd id="ckSubtotal">Rp0</dd>
+            <dt>Diskon voucher</dt><dd class="diskon" id="ckDiskon">Rp0</dd>
+            <dt>Ongkos kirim</dt><dd id="ckOngkir">Rp0</dd>
+          </dl>
+          <div class="total">
+            <span>Total bayar</span>
+            <strong id="ckTotal">Rp0</strong>
+          </div>
+          <p class="catatan-ongkir" id="ckCatatan"></p>
+          <button type="submit" class="tombol tombol--utama tombol--penuh" id="tombolPesan">Buat Pesanan</button>
+        </aside>
+      </form>
+    </section>
+  </main>
+
+  <div class="modal" id="modalSukses" role="dialog" aria-modal="true" aria-labelledby="suksesJudul">
+    <div class="modal-isi modal-isi--kecil sukses">
+      <div class="ikon-sukses" aria-hidden="true"></div>
+      <h2 id="suksesJudul">Pesanan berhasil dibuat</h2>
+      <p id="suksesTeks"></p>
+      <div class="kode-pesanan" id="suksesKode"></div>
+      <div class="hero-aksi">
+        <a href="pesanan.html" class="tombol tombol--utama">Lihat Pesanan Saya</a>
+        <a href="katalog.html" class="tombol tombol--garis">Belanja Lagi</a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="wadah">
+      <div class="footer-grid">
+        <p class="footer-ajak">Perlengkapan bayi pilihan, dikirim <em>dengan hati-hati</em> sampai ke rumah.</p>
+        <div>
+          <h3>Belanja</h3>
+          <ul>
+            <li><a href="katalog.html">Katalog produk</a></li>
+            <li><a href="keranjang.html">Keranjang</a></li>
+            <li><a href="pesanan.html">Pesanan saya</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Toko</h3>
+          <address>
+            Jl. Raya Serang Jakarta No. 12<br>
+            Serang, Banten<br>
+            halo@mungil.id
+          </address>
+        </div>
+      </div>
+      <p class="footer-wordmark" aria-hidden="true">Mun<em>gil</em></p>
+      <p class="footer-bawah"><span>&copy; <span id="tahun">2026</span> Mungil Baby Store</span><span>UAS Pemrograman Web 1, Rhafa Darma Nakaula</span></p>
+    </div>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/checkout.js"></script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Keranjang belanja Mungil: ubah jumlah barang, hapus produk, dan pakai voucher diskon.">
+  <title>Keranjang Belanja | Mungil</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a href="#konten" class="lewati">Lewati ke konten</a>
+
+  <header class="header">
+    <div class="wadah nav">
+      <a href="index.html" class="logo" aria-label="Mungil, ke beranda">Mun<em>gil</em></a>
+      <button class="tombol-menu" id="tombolMenu" aria-label="Buka menu" aria-expanded="false" aria-controls="menuNav"><span></span><span></span></button>
+      <nav class="menu-nav" id="menuNav" aria-label="Navigasi utama">
+        <a href="index.html" class="nav-link">Beranda</a>
+        <a href="katalog.html" class="nav-link">Katalog</a>
+        <a href="keranjang.html" class="nav-link">Keranjang <span class="badge-keranjang tersembunyi" id="badgeKeranjang">0</span></a>
+        <a href="checkout.html" class="nav-link">Checkout</a>
+        <a href="pesanan.html" class="nav-link">Pesanan Saya</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="konten">
+    <section class="wadah">
+      <div class="judul-halaman">
+        <span class="label-kecil">Keranjang belanja</span>
+        <h1>Cek lagi <em>belanjaanmu.</em></h1>
+        <p>Atur jumlah setiap barang, hapus yang tidak jadi dibeli, dan pakai kode voucher sebelum lanjut ke checkout.</p>
+      </div>
+
+      <div class="kosong tersembunyi" id="keranjangKosong">
+        <h2>Keranjang masih kosong</h2>
+        <p>Belum ada produk yang dipilih. Yuk lihat katalog dulu.</p>
+        <a href="katalog.html" class="tombol tombol--utama">Buka Katalog</a>
+      </div>
+
+      <div class="layout-dua" id="isiKeranjang">
+        <div class="kotak">
+          <h2>Barang <span id="jumlahJenis"></span></h2>
+          <div id="daftarKeranjang"></div>
+        </div>
+
+        <aside class="kotak ringkasan" aria-labelledby="judulRingkasan">
+          <h2 id="judulRingkasan">Ringkasan</h2>
+          <dl>
+            <dt>Jumlah barang</dt><dd id="rkJumlah">0</dd>
+            <dt>Subtotal</dt><dd id="rkSubtotal">Rp0</dd>
+            <dt>Diskon voucher</dt><dd class="diskon" id="rkDiskon">Rp0</dd>
+          </dl>
+          <div class="voucher-baris">
+            <label for="inputVoucher" class="tersembunyi">Kode voucher</label>
+            <input type="text" id="inputVoucher" class="input" placeholder="Kode voucher" maxlength="12" autocomplete="off">
+            <button type="button" class="tombol tombol--garis tombol--kecil" id="pakaiVoucher">Pakai</button>
+          </div>
+          <p class="pesan-voucher" id="pesanVoucher" aria-live="polite"></p>
+          <div class="total">
+            <span>Total belanja</span>
+            <strong id="rkTotal">Rp0</strong>
+          </div>
+          <p class="catatan-ongkir" id="catatanOngkir"></p>
+          <a href="checkout.html" class="tombol tombol--utama tombol--penuh" id="lanjutCheckout">Lanjut ke Checkout</a>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wadah">
+      <div class="footer-grid">
+        <p class="footer-ajak">Perlengkapan bayi pilihan, dikirim <em>dengan hati-hati</em> sampai ke rumah.</p>
+        <div>
+          <h3>Belanja</h3>
+          <ul>
+            <li><a href="katalog.html">Katalog produk</a></li>
+            <li><a href="keranjang.html">Keranjang</a></li>
+            <li><a href="pesanan.html">Pesanan saya</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Toko</h3>
+          <address>
+            Jl. Raya Serang Jakarta No. 12<br>
+            Serang, Banten<br>
+            halo@mungil.id
+          </address>
+        </div>
+      </div>
+      <p class="footer-wordmark" aria-hidden="true">Mun<em>gil</em></p>
+      <p class="footer-bawah"><span>&copy; <span id="tahun">2026</span> Mungil Baby Store</span><span>UAS Pemrograman Web 1, Rhafa Darma Nakaula</span></p>
+    </div>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/keranjang.js"></script>
+</body>
+</html>

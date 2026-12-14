@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Katalog perlengkapan bayi Mungil dengan pencarian, filter kategori, dan detail produk.">
+  <title>Katalog Produk | Mungil</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a href="#konten" class="lewati">Lewati ke konten</a>
+
+  <header class="header">
+    <div class="wadah nav">
+      <a href="index.html" class="logo" aria-label="Mungil, ke beranda">Mun<em>gil</em></a>
+      <button class="tombol-menu" id="tombolMenu" aria-label="Buka menu" aria-expanded="false" aria-controls="menuNav"><span></span><span></span></button>
+      <nav class="menu-nav" id="menuNav" aria-label="Navigasi utama">
+        <a href="index.html" class="nav-link">Beranda</a>
+        <a href="katalog.html" class="nav-link">Katalog</a>
+        <a href="keranjang.html" class="nav-link">Keranjang <span class="badge-keranjang tersembunyi" id="badgeKeranjang">0</span></a>
+        <a href="checkout.html" class="nav-link">Checkout</a>
+        <a href="pesanan.html" class="nav-link">Pesanan Saya</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="konten">
+    <section class="wadah">
+      <div class="judul-halaman">
+        <span class="label-kecil">Katalog produk</span>
+        <h1>Pilih yang <em>pas</em> untuk si kecil.</h1>
+        <p>Cari produk berdasarkan nama, saring per kategori, dan urutkan sesuai harga. Klik gambar produk untuk melihat detail dan memilih varian.</p>
+      </div>
+
+      <div class="toolbar">
+        <label for="cariProduk" class="tersembunyi">Cari produk</label>
+        <input type="search" id="cariProduk" class="cari" placeholder="Cari produk, misalnya botol atau popok">
+        <label for="urutkan" class="tersembunyi">Urutkan produk</label>
+        <select id="urutkan" class="input">
+          <option value="unggulan">Urutkan: Unggulan</option>
+          <option value="termurah">Harga termurah</option>
+          <option value="termahal">Harga termahal</option>
+          <option value="nama">Nama A sampai Z</option>
+        </select>
+      </div>
+
+      <div class="filter" id="filterKategori" role="group" aria-label="Filter kategori"></div>
+      <p class="info-hasil" id="infoHasil" aria-live="polite"></p>
+      <div class="grid-produk" id="gridProduk"></div>
+      <div class="kosong tersembunyi" id="produkKosong">
+        <h2>Produk tidak ditemukan</h2>
+        <p>Coba kata kunci lain atau pilih kategori Semua.</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" id="modalProduk" role="dialog" aria-modal="true" aria-labelledby="modalJudul">
+    <div class="modal-isi">
+      <button type="button" class="modal-tutup" id="modalTutup" aria-label="Tutup detail">&times;</button>
+      <div class="detail-produk">
+        <div class="detail-gambar" id="modalGambar"></div>
+        <div class="detail-isi">
+          <span class="produk-kategori" id="modalKategori"></span>
+          <h3 id="modalJudul"></h3>
+          <div class="produk-harga" id="modalHarga"></div>
+          <p class="deskripsi" id="modalDeskripsi"></p>
+          <ul class="info-baris" id="modalInfo"></ul>
+          <h4>Pilih varian</h4>
+          <div class="pilih-varian" id="modalVarian"></div>
+          <h4>Jumlah</h4>
+          <div class="detail-beli">
+            <div class="penghitung">
+              <button type="button" id="modalKurang" aria-label="Kurangi jumlah">&minus;</button>
+              <span id="modalJumlah">1</span>
+              <button type="button" id="modalTambah" aria-label="Tambah jumlah">+</button>
+            </div>
+            <button type="button" class="tombol tombol--utama" id="modalMasukkan">Masukkan ke Keranjang</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="wadah">
+      <div class="footer-grid">
+        <p class="footer-ajak">Perlengkapan bayi pilihan, dikirim <em>dengan hati-hati</em> sampai ke rumah.</p>
+        <div>
+          <h3>Belanja</h3>
+          <ul>
+            <li><a href="katalog.html">Katalog produk</a></li>
+            <li><a href="keranjang.html">Keranjang</a></li>
+            <li><a href="pesanan.html">Pesanan saya</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Toko</h3>
+          <address>
+            Jl. Raya Serang Jakarta No. 12<br>
+            Serang, Banten<br>
+            halo@mungil.id
+          </address>
+        </div>
+      </div>
+      <p class="footer-wordmark" aria-hidden="true">Mun<em>gil</em></p>
+      <p class="footer-bawah"><span>&copy; <span id="tahun">2026</span> Mungil Baby Store</span><span>UAS Pemrograman Web 1, Rhafa Darma Nakaula</span></p>
+    </div>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/katalog.js"></script>
+</body>
+</html>
