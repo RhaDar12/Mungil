@@ -202,14 +202,6 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  const halaman = location.pathname.split("/").pop() || "index.html";
-  document.querySelectorAll(".nav-link").forEach(function (link) {
-    if (link.getAttribute("href") === halaman) {
-      link.classList.add("aktif");
-      link.setAttribute("aria-current", "page");
-    }
-  });
-
   perbaruiBadgeKeranjang();
 
   const tahun = document.getElementById("tahun");

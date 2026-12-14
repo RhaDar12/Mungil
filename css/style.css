@@ -429,6 +429,13 @@ textarea.input { resize: vertical; min-height: 96px; }
 .footer-wordmark em { color: #ffc7d8; text-decoration: none; }
 .footer-bawah { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-top: 2px dashed rgba(255,255,255,.18); margin-top: 24px; padding-top: 20px; font-size: 14px; }
 
+.header { view-transition-name: header; }
+::view-transition-group(header) { animation: none; }
+::view-transition-old(root) { animation: halaman-keluar .16s ease-in both; }
+::view-transition-new(root) { animation: halaman-masuk .32s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes halaman-keluar { to { opacity: 0; transform: translateY(-8px); } }
+@keyframes halaman-masuk { from { opacity: 0; transform: translateY(14px); } }
+
 @media (max-width: 1100px) {
   .kategori-grid { grid-template-columns: repeat(3, 1fr); }
   .grid-produk { grid-template-columns: repeat(3, 1fr); }
@@ -517,4 +524,5 @@ textarea.input { resize: vertical; min-height: 96px; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
